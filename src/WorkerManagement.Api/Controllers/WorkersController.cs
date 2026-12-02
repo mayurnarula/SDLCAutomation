@@ -37,10 +37,7 @@ public sealed class WorkersController(IWorkerService workerService) : Controller
     {
         if (request is null)
         {
-            return ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["request"] = ["A request body is required."]
-            });
+            return ValidationProblem(new ValidationProblemDetails { });
         }
 
         var worker = await workerService.CreateAsync(
@@ -67,10 +64,7 @@ public sealed class WorkersController(IWorkerService workerService) : Controller
     {
         if (request is null)
         {
-            return ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["request"] = ["A request body is required."]
-            });
+            return ValidationProblem(new ValidationProblemDetails { });
         }
 
         var worker = await workerService.UpdateAsync(
